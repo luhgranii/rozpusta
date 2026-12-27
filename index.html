@@ -127,15 +127,17 @@ h1 .l{display:inline-block;padding:0 .015em .14em;margin-bottom:-.14em;backgroun
 
 /* ---------- gracze: każdy dostaje żeton ---------- */
 .dodaj{display:flex;gap:.7rem}
-.dodaj input{flex:1;min-width:0;min-height:3.4rem;padding:0 1rem;font-size:1.25rem;border-radius:.85rem;border:0;color:var(--tusz);
+.dodaj input{flex:1;min-width:0;min-height:3.4rem;padding:0 min(1rem,3.5vw);font-size:1.25rem;border-radius:.85rem;border:0;color:var(--tusz);
   background:var(--kosc);box-shadow:inset 0 3px 6px rgba(60,40,10,.28),0 1px 0 rgba(255,255,255,.2)}
-.dodaj input::placeholder{color:#6f6660}
+.dodaj input::placeholder{color:#6f6660;font-size:min(1.25rem,4.6vw)}
 .dodaj .btn{width:auto;flex:none}
 .blad{color:var(--l2j);min-height:1.4em;margin-top:-.4rem;font-weight:600}
 .blad.drga{animation:drgnij .4s}
-.lista{list-style:none;padding:0;display:grid;gap:.15rem}
-.lista li{display:flex;align-items:center;gap:.8rem;min-height:3.5rem;font:650 1.45rem/1.15 var(--tytul)}
-.lista .imie{overflow-wrap:anywhere;flex:1}
+.lista{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem}
+.lista li{display:flex;align-items:center;gap:.8rem;min-height:3.5rem;font:650 min(1.45rem,6.6vw)/1.15 var(--tytul)}
+.lista .wpis{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:.8rem} /* serca schodzą pod imię, gdy brakuje miejsca */
+.lista .imie{overflow-wrap:break-word;min-width:0;max-width:100%;
+  font-size:min(1em, calc((100vw - 170px) / var(--n,1) / .6))} /* --n: litery w najdłuższym słowie; długie imię maleje, zamiast się łamać */
 .lista button{background:none;border:0;min-height:3.2rem;padding:0 .2rem 0 .7rem;color:var(--przygas);font:500 1rem var(--tekst);text-decoration:underline;text-underline-offset:.2em}
 .lista li.nowy .zeton{animation:rzut .7s cubic-bezier(.3,.9,.4,1)}
 .lista li.nowy .imie{animation:zprawej .4s .12s both}
@@ -174,6 +176,10 @@ legend{font-size:1.12rem;font-weight:700;margin-bottom:.7rem;padding:0}
 #o-kat input:checked + .pole{background:linear-gradient(160deg,#fff,var(--kosc) 40%,var(--kosc2));color:var(--tusz);box-shadow:0 4px 0 rgba(0,0,0,.34),0 9px 18px rgba(0,0,0,.24)}
 #o-kat input:checked + .pole svg{color:var(--bordo);animation:podskok .5s var(--sprez)}
 #o-kat input:active + .pole{transform:scale(.95)}
+#o-kat input:disabled{cursor:default}
+#o-kat input:disabled + .pole{transform:none}
+#o-kat input:disabled + .pole svg,#o-kat input:disabled + .pole strong{filter:grayscale(1);opacity:.4}
+#o-kat input:disabled + .pole small{opacity:1}
 @keyframes podskok{30%{transform:scale(1.35) rotate(-14deg)}65%{transform:scale(.95) rotate(7deg)}}
 
 /* ---------- gra ---------- */
@@ -182,7 +188,7 @@ legend{font-size:1.12rem;font-weight:700;margin-bottom:.7rem;padding:0}
 .pasek button{background:none;border:0;min-height:2.8rem;padding:0 .25rem;font-size:.97rem;white-space:nowrap;color:inherit}
 .pasek .prawa{display:flex;justify-content:flex-end;gap:.35rem}
 #n-ust{justify-self:start}
-#n-dzwiek{width:2.4rem;display:grid;place-items:center}
+#n-dzwiek{width:44px;min-height:44px;display:grid;place-items:center}
 #n-dzwiek svg{width:1.3rem;height:1.3rem}
 #n-dzwiek[aria-pressed=false] .fale{display:none}
 #n-dzwiek[aria-pressed=true] .krzyz{display:none}
@@ -289,10 +295,37 @@ legend{font-size:1.12rem;font-weight:700;margin-bottom:.7rem;padding:0}
 @keyframes pekla{0%{transform:none;opacity:1}18%{transform:scale(1.4)}30%{transform:scale(1.25) translateX(calc(var(--dx)*.12))}100%{transform:translate(var(--dx),46px) rotate(var(--dr));opacity:0}}
 .serce.wraca{animation:wyskok .55s var(--sprez) both;animation-delay:calc(var(--i)*.16s + .15s)}
 
-/* wyzwanie */
-#w-wyz .awers{--k:var(--bordo)}
-#w-wyz .karta{cursor:default}
-#w-wyz .naglowek{color:var(--bordo);text-align:center;font:700 calc(var(--cw)*.115)/1.05 var(--tytul)}
+/* wyzwanie i zapowiedź karty specjalnej */
+#w-wyz .awers,#w-spec .awers{--k:var(--bordo)}
+#w-wyz .karta,#w-spec .karta{cursor:default}
+#w-wyz .naglowek,#w-spec .naglowek{color:var(--bordo);text-align:center;font:700 calc(var(--cw)*.115)/1.05 var(--tytul)}
+#w-spec .naglowek{font-size:calc(var(--cw)*.1)} /* „Przepowiednia” musi się zmieścić */
+.talia.wejscie{animation:okno .45s var(--sprez)}
+.para{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.1rem}
+.akcje.spec{grid-template-columns:1fr 1fr}
+#b-spas{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.4rem;min-height:44px;min-width:0}
+#b-spas small{font-size:.9rem;max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#w-talia.spec .talia,#w-spec .talia{--cw:min(82vw, 350px, calc((100vh - 332px) * .7))} /* miejsce na dwie osoby w nagłówku i rząd z „Pas” */
+@supports (height:100dvh){ #w-talia.spec .talia,#w-spec .talia{--cw:min(82vw, 350px, calc((100dvh - 332px) * .7))} }
+
+/* ---------- finał: tytuły z tego, co się wydarzyło ---------- */
+.scena.final .widok:not(#w-final){opacity:0;visibility:hidden}
+#w-final{position:absolute;inset:0;justify-content:flex-start;gap:.5rem}
+#w-final h2{text-align:center;margin-top:.3rem}
+#final-ile{color:var(--przygas);text-align:center}
+.tytuly{list-style:none;flex:1;min-height:0;width:100%;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.75rem;padding:.6rem .2rem 1.4rem;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 1.4rem),transparent);mask-image:linear-gradient(#000 calc(100% - 1.4rem),transparent)}
+.tytuly li{display:flex;align-items:center;gap:.8rem;min-width:0}
+.tytuly li>div{min-width:0;overflow-wrap:break-word}
+.tytuly strong{display:block;font:650 1.3rem/1.15 var(--tytul);font-size:min(1.3rem, calc((100vw - 115px) / var(--n,1) / .6))} /* --n jak w liście graczy */
+.tytuly p{color:var(--przygas);font-size:.97rem;line-height:1.25}
+.tytuly b{color:var(--zl1);font-weight:700}
+.D .tytuly strong{font-weight:400}
+.D .tytuly b{color:#ff7189}
+.D .tytuly p{font-size:1.08rem}
+.tytuly .zeton.znak{width:2.35rem;height:2.35rem}
+#w-final .akcje{grid-template-columns:1fr 1fr}
+.kara.final .tlo .alarm{opacity:0}
 .talia.spada{animation:spada .5s cubic-bezier(.6,0,.9,.5) both}
 @keyframes spada{from{transform:translateY(-34vh) scale(2.3) rotate(-24deg);opacity:0}35%{opacity:1}}
 
@@ -376,7 +409,7 @@ dialog .btn.cichy{color:var(--tusz);background:none;box-shadow:inset 0 0 0 2px r
 .D .kara .btn.cichy{background:linear-gradient(#4a0511,#33030b)}
 
 /* start: diabeł zza talii; --u to jeden piksel projektu 390 × 844 */
-.D #s-start{--u:min(.2564vw,.1185vh,1.2px);gap:0;padding-top:calc(max(3.1rem,var(--u)*56) + env(safe-area-inset-top))}
+.D #s-start{--u:min(.2564vw,.1185vh,1.2px);gap:0;padding-top:calc(max(3.6rem,var(--u)*56) + env(safe-area-inset-top))}
 @supports (height:100dvh){ .D #s-start{--u:min(.2564vw,.1185dvh,1.2px)} }
 .D #s-start h1{font-size:calc(var(--u)*82);letter-spacing:0;line-height:1}
 .D #s-start .lead{font-size:max(15px,calc(var(--u)*20.5));line-height:1.3;max-width:16.5em;margin-top:calc(var(--u)*6);position:relative;z-index:1}
@@ -409,7 +442,7 @@ dialog .btn.cichy{color:var(--tusz);background:none;box-shadow:inset 0 0 0 2px r
 .zeton.znak::before{display:none}
 .zeton.znak svg{display:block;width:100%;height:100%;overflow:visible}
 .zeton.maly.znak{width:1.55rem;height:1.55rem;margin-right:.45rem}
-.D .lista li{font-size:1.5rem}
+.D .lista li{font-size:min(1.5rem,6.8vw)}
 .D .serce{color:#c01c35}
 
 /* karty */
@@ -438,8 +471,8 @@ dialog .btn.cichy{color:var(--tusz);background:none;box-shadow:inset 0 0 0 2px r
 .D .odblysk{background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
 .D .stempel{background:#0e0c0df2;font-family:var(--tytul);font-weight:400}
 .D .stempel.pas{color:#ef5f72} .D .stempel.dal{color:#eee8e6}
-.D #w-wyz .awers{--k:#0e0c0d;--j:#d8404f}
-.D #w-wyz .naglowek{color:#d8404f;font:400 calc(var(--cw)*.125)/1.05 var(--pytanie)}
+.D #w-wyz .awers,.D #w-spec .awers{--k:#0e0c0d;--j:#d8404f}
+.D #w-wyz .naglowek,.D #w-spec .naglowek{color:#d8404f;font:400 calc(var(--cw)*.125)/1.05 var(--pytanie)}
 .D dialog{background:linear-gradient(170deg,#262122,#141112);box-shadow:0 0 0 3px #940d22,0 30px 80px #000}
 .D dialog .btn.cichy{color:var(--kosc);background:linear-gradient(#1f1b1c,#141213);box-shadow:inset 0 0 0 2px #4d4647,0 6px 0 #0b0a0a,0 10px 12px rgba(0,0,0,.5)}
 .D dialog .btn + .btn{margin-top:1.1rem}
@@ -477,7 +510,7 @@ dialog .btn.cichy{color:var(--tusz);background:none;box-shadow:inset 0 0 0 2px r
 .D .wyglad button[aria-pressed=true]{background:radial-gradient(75% 190% at 50% 20%,#a81229,#7a091b 62%,#4a0511);color:#fff}
 #s-start{position:relative}
 #s-gracze,#s-ustaw{position:relative}
-.b-styl{border:0;background:none;color:var(--przygas);width:2.4rem;min-height:2.8rem;padding:0;display:grid;place-items:center;transition:transform .25s var(--sprez),color .15s}
+.b-styl{border:0;background:none;color:var(--przygas);width:44px;min-height:44px;padding:0;display:grid;place-items:center;transition:transform .25s var(--sprez),color .15s}
 .b-styl svg{width:1.45rem;height:1.45rem}
 .b-styl:active{transform:scale(.86);color:var(--kosc)}
 #s-gracze>.b-styl,#s-ustaw>.b-styl{position:absolute;z-index:4;right:.9rem;top:calc(1.05rem + env(safe-area-inset-top));width:2.9rem;height:2.9rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(246,242,231,.26)}
@@ -485,15 +518,43 @@ dialog .btn.cichy{color:var(--tusz);background:none;box-shadow:inset 0 0 0 2px r
 html[data-tryb=dzieci] .wyglad,html[data-tryb=dzieci] .b-styl{display:none}
 html[data-tryb=dorosli]:not(.D) #s-start{padding-top:calc(3.3rem + env(safe-area-inset-top))}
 @media (max-height:700px){ html[data-tryb=dorosli]:not(.D) .wachlarz{height:20vh} html[data-tryb=dorosli]:not(.D) .mini{margin-left:calc(20vh*-.2607)} }
-@media (max-width:374px){ #s-gra .b-styl,#n-dzwiek{width:1.95rem} .pasek .prawa{gap:.1rem} }
+@media (max-width:374px){ .pasek{width:calc(100% + 1.4rem);margin-inline:-.7rem} .pasek .prawa{gap:0} }
 html[data-tryb=dorosli]:not(.D) #s-ustaw h2{font-size:min(2.3rem,9vw)}
 html[data-tryb=dorosli]:not(.D) #o-kat strong{font-size:min(1.02rem,4.5vw)}
 html[data-tryb=dorosli] .wskaznik{overflow:visible}
 @media (max-width:440px){ html[data-tryb=dorosli] .licznik .z{display:none} html[data-tryb=dorosli] .pasek{grid-template-columns:auto auto auto;justify-content:space-between} }
 @media (max-width:345px){ html[data-tryb=dorosli] .pasek button,html[data-tryb=dorosli] .licznik{font-size:.88rem;padding-inline:.1rem} }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+@media (max-height:700px){ /* niskie telefony: mniej powietrza, w grze większa karta */
+  .D #s-start .lead{margin-top:0} .D .wachlarz{margin-top:-.14rem} /* oddaje 9 px zabrane przez niższy tytuł Spicy */
+  :root{--cw:min(82vw, 350px, calc((100vh - 232px) * .7))}
+  #s-gra{padding-bottom:calc(.5rem + env(safe-area-inset-bottom));gap:.1rem}
+  .widok{gap:.3rem}
+  #w-talia .kto,#w-wyz .kto,#w-spec .kto{min-height:3.2rem;font-size:min(1.35rem,5.8vw);gap:.15rem}
+  .talia{margin-bottom:10px}
+  .akcje{min-height:3.5rem}
+  .akcje .btn{min-height:3.1rem;padding-block:.3rem}
+  .akcje.spec{row-gap:.2rem}
+  #w-talia.spec .kto,#w-spec .kto{font-size:min(1.15rem,5vw)} /* dwa długie imiona w nagłówku */
+  dialog{padding:1.1rem 1.2rem}
+  dialog h2{font-size:1.55rem;margin-bottom:.4rem}
+  dialog p{margin-bottom:.8rem}
+  dialog .btn{min-height:2.9rem;padding-block:.3rem;font-size:1.12rem}
+  dialog .btn + .btn,.D dialog .btn + .btn{margin-top:.7rem}
 }
+@supports (height:100dvh){ @media (max-height:700px){ :root{--cw:min(82vw, 350px, calc((100dvh - 232px) * .7))} } }
+@media (max-height:700px){ #w-talia.spec .talia{--cw:min(82vw, 350px, calc((100vh - 282px) * .7))} #w-spec .talia{--cw:min(82vw, 350px, calc((100vh - 250px) * .7))} }
+@supports (height:100dvh){ @media (max-height:700px){ #w-talia.spec .talia{--cw:min(82vw, 350px, calc((100dvh - 282px) * .7))} #w-spec .talia{--cw:min(82vw, 350px, calc((100dvh - 250px) * .7))} } }
+@keyframes przenik{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){ /* bez ruchu, ale zamiast nagłej podmiany krótkie przenikanie */
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .widok{transition:opacity .22s,visibility 0s .22s!important}
+  .widok.on{transition:opacity .22s!important}
+  .widok .kolo,.widok:not(.on) .kolo{transform:none}
+  .ekran.on,dialog[open],.karta.odkryta .awers,.karta:not(.odkryta) .rewers{animation:przenik .22s ease-out!important}
+  .ruch.odlot{transform:none;opacity:0;transition:opacity .22s!important}
+  .serce .pol{animation:zgasnij .4s .25s both!important}
+}
+@keyframes zgasnij{to{opacity:0}}
 </style>
 </head>
 <body>
@@ -619,6 +680,29 @@ html[data-tryb=dorosli] .wskaznik{overflow:visible}
         <p class="podp" id="podp">Stuknij talię, żeby odkryć kartę</p>
         <button class="btn cichy" id="b-pas" hidden>Pas<small id="pas-info"></small></button>
         <button class="btn" id="b-nast" hidden>Następna osoba</button>
+        <button class="btn cichy" id="b-w0" hidden></button>
+        <button class="btn" id="b-w1" hidden></button>
+        <button class="link" id="b-spas" hidden>Pas<small id="spas-info"></small></button>
+      </div>
+    </div>
+    <div class="widok" id="w-spec">
+      <p class="kto" id="kto-spec" aria-live="polite"></p>
+      <div class="talia" id="talia-spec">
+        <div class="karta odkryta">
+          <div class="strona rewers"></div>
+          <div class="strona awers">
+            <div class="papier">
+              <svg class="znakwodny" aria-hidden="true"><use id="u-spec"/></svg>
+              <p class="naglowek" id="nazwa-spec"></p>
+              <p class="tresc" id="tresc-spec" aria-live="polite"></p>
+            </div>
+            <p class="stopka"><span>Karta specjalna</span></p>
+            <span class="odblysk"></span>
+          </div>
+        </div>
+      </div>
+      <div class="akcje">
+        <button class="btn" id="b-spec" style="grid-column:1/-1">Odkryj pytanie</button>
       </div>
     </div>
     <div class="widok" id="w-wyz">
@@ -632,7 +716,7 @@ html[data-tryb=dorosli] .wskaznik{overflow:visible}
               <p class="naglowek">Wyzwanie</p>
               <p class="tresc" id="tresc-wyz" aria-live="polite"></p>
             </div>
-            <p class="stopka"><span>Kara za trzy pasy</span></p>
+            <p class="stopka"><span>Kara za utratę żyć</span></p>
             <span class="odblysk"></span>
           </div>
         </div>
@@ -640,6 +724,15 @@ html[data-tryb=dorosli] .wskaznik{overflow:visible}
       <div class="akcje">
         <button class="btn cichy" id="b-inne">Inne</button>
         <button class="btn" id="b-wykonane">Wykonane</button>
+      </div>
+    </div>
+    <div class="widok" id="w-final">
+      <h2 id="final-t"></h2>
+      <p id="final-ile"></p>
+      <ul class="tytuly" id="tytuly"></ul>
+      <div class="akcje">
+        <button class="btn cichy" id="b-fin-dalej">Gramy dalej</button>
+        <button class="btn" id="b-fin-nowa">Nowa gra</button>
       </div>
     </div>
   </div>
@@ -2815,7 +2908,7 @@ const TRYBY = {
       {id:"sekrety", nazwa:"Sekrety i wstyd"},
       {id:"zwiazki", nazwa:"Związki i zdrady"},
       {id:"absurd",  nazwa:"Absurd i żenada"},
-      {id:"ekipa",   nazwa:"Ta ekipa", uwaga:"od 4 osób"},
+      {id:"ekipa",   nazwa:"Ta ekipa", uwaga:"od 4 osób", od:4},
       {id:"kiedy",   nazwa:"Czy kiedykolwiek…", uwaga:"najostrzejsza"}
     ],
     poziomy:[{id:1, nazwa:"Lekkie", znak:"I"},{id:2, nazwa:"Średnie", znak:"II"},{id:3, nazwa:"Ekstremalne", znak:"III"}]
@@ -2823,7 +2916,7 @@ const TRYBY = {
   dzieci:{
     klucz:"mniejsze-zlo-dzieci-v1", tytul:"Co wolisz?", wachlarz:["zwierzaki","gwiazda","smieszne","codzienne","serce"], pip:"gwiazda",
     zetony:["#c8401b","#1c7a5a","#7a3ba6","#b87a00","#1d62b3","#c2307a","#1a8a94","#6a5a20"],
-    opis:"Wersja dla dzieci. Koło losuje osobę, ona ciągnie kartę i mówi, co wybiera i dlaczego. Trzy pasy to wyzwanie!",
+    opis:"Wersja dla dzieci. Koło losuje osobę, ona ciągnie kartę i mówi, co wybiera i dlaczego. Strata trzech żyć to wyzwanie!",
     start:"Zaczynamy", powrot:"Wracamy do gry", zmiana:"Zmieniamy skład",
     kolo:["#c8401b","#1c7a5a","#7a3ba6"], rewers:["#c8401b","#a02f10","#ffe08a"],
     kategorie:[
@@ -2837,22 +2930,33 @@ const TRYBY = {
 const KLUCZ_TRYBU = "mniejsze-zlo-tryb";
 const KLUCZ_STYLU = "mniejsze-zlo-styl"; // wygląd wersji 18+: "spicy" albo "klasyczny"
 const WYGLADY = { spicy:TRYBY.dorosli, klasyczny:{ tytul:"Rozpusta", wachlarz:["lozko","sekrety","kiedy","zwiazki","absurd"], zetony:["#8e1a3e","#17606a","#b07a1f","#5b2a78","#1f7a4d","#c2492a","#27507f","#7d3b2a"],
-    opis:"Dylematy o seksie, zdradach i wstydzie, tylko dla dorosłych. Trzy pasy to wyzwanie. Jeśli ktoś nie ma 18 lat, włączy się wersja dla dzieci.",
+    opis:"Dylematy o seksie, zdradach i wstydzie, tylko dla dorosłych. Strata trzech żyć to wyzwanie. Jeśli ktoś nie ma 18 lat, włączy się wersja dla dzieci.",
     kolo:["#7a1433","#123c3f","#b98a3c"], rewers:["#7a1433","#5d0d26","#eac98c"] } };
 ["klucz","pip","start","powrot","zmiana","kategorie","poziomy"].forEach(p=>WYGLADY.klasyczny[p]=TRYBY.dorosli[p]);
 let styl = "spicy"; try{ if(localStorage.getItem(KLUCZ_STYLU)==="klasyczny") styl="klasyczny"; }catch(e){}
 Object.defineProperty(TRYBY,"dorosli",{get:()=>WYGLADY[styl]});
 let tryb = "dorosli", T = TRYBY.dorosli, KATEGORIE = T.kategorie, POZIOMY = T.poziomy;
 const MIN_GRACZY = 2, MAX_GRACZY = 15, ZYCIA = 3;
+const ROZGRZEWKA = 40, PIERWSZA_SPECJALNA = 5, CO_ILE_FINAL = 30; // liczone w kartach jednej gry
+const SPECJALNE = { // karty specjalne; "od": ilu graczy trzeba, "wyniki": lewy i prawy przycisk
+  pojedynek:{ nazwa:"Pojedynek", od:2, znak:["zwiazki","serce"], wyniki:["Różnie","To samo"],
+    zasada:"Na trzy odpowiadacie jednocześnie. Ta sama odpowiedź? Każde z was odzyskuje życie." },
+  przepowiednia:{ nazwa:"Przepowiednia", od:2, znak:["sekrety","gwiazda"], wyniki:["Trafiona","Pudło"],
+    zasada:"Zanim padnie odpowiedź, ekipa typuje, co wybierze {kto}. Pudło? {kto} odzyskuje życie." },
+  wszyscy:{ nazwa:"Wszyscy naraz", od:3, znak:["ekipa","serce"], wyniki:["Większość","Mniejszość"],
+    zasada:"Na trzy cała ekipa pokazuje na palcach: 1 to pierwsza opcja, 2 to druga. {kto} w mniejszości? Traci życie. Remis liczy się jak większość." }
+};
 const $ = id => document.getElementById(id);
 const wolno = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ===== STAN I ZAPIS ===== */
-const pustyStan = () => ({ gracze:[], poziomy:[1], kategorie:KATEGORIE.map(k=>k.id), uzyte:new Set(), ostatni:null, runda:[], zycia:new Map(), wyzwania:new Set(), znaki:new Map(), kara:null, trwa:false });
+const pustyStan = () => ({ gracze:[], poziomy:[1], kategorie:KATEGORIE.map(k=>k.id), uzyte:new Set(), ostatni:null, runda:[], zycia:new Map(), wyzwania:new Set(), znaki:new Map(), kara:null, trwa:false,
+  zagrane:0, specjalna:PIERWSZA_SPECJALNA, rodzaj:null, ostatniaKat:null, rundy:0, final:CO_ILE_FINAL, staty:new Map() });
+// zagrane: kart w tej grze; specjalna: od której karty należy się specjalna; staty: co się komu przydarzyło
 const stan = pustyStan(); // runda: kto w tej rundzie już ciągnął; zycia: ile zostało (brak wpisu = komplet); kara: kto jest winien wyzwanie
 
 function zapisz(){
-  try{ localStorage.setItem(T.klucz, JSON.stringify({...stan, uzyte:[...stan.uzyte], zycia:[...stan.zycia], wyzwania:[...stan.wyzwania], znaki:[...stan.znaki], znane:KATEGORIE.map(k=>k.id)})); }
+  try{ localStorage.setItem(T.klucz, JSON.stringify({...stan, uzyte:[...stan.uzyte], zycia:[...stan.zycia], wyzwania:[...stan.wyzwania], znaki:[...stan.znaki], staty:[...stan.staty], znane:KATEGORIE.map(k=>k.id)})); }
   catch(e){ /* tryb prywatny albo brak miejsca: gra działa dalej bez zapisu */ }
 }
 function wczytaj(){
@@ -2873,6 +2977,16 @@ function wczytaj(){
     if(Array.isArray(d.znaki)) d.znaki.forEach(w=>{ if(Array.isArray(w) && stan.gracze.includes(w[0]) && Number.isInteger(w[1]) && w[1]>=0 && w[1]<MAX_GRACZY && ![...stan.znaki.values()].includes(w[1])) stan.znaki.set(w[0],w[1]); });
     if(stan.gracze.includes(d.kara)) stan.kara = d.kara;
     stan.trwa = !!d.trwa;
+    // liczniki gry: starsze zapisy ich nie mają
+    const liczba=(v,zamiast)=>Number.isInteger(v) && v>=0 ? v : zamiast;
+    stan.zagrane = liczba(d.zagrane, stan.uzyte.size);
+    stan.specjalna = liczba(d.specjalna, stan.zagrane ? stan.zagrane+3 : PIERWSZA_SPECJALNA);
+    stan.rundy = liczba(d.rundy, 0);
+    stan.final = liczba(d.final, 0) || (Math.floor(stan.zagrane/CO_ILE_FINAL)+1)*CO_ILE_FINAL;
+    if(Object.keys(SPECJALNE).includes(d.rodzaj)) stan.rodzaj = d.rodzaj;
+    if(KATEGORIE.some(x=>x.id===d.ostatniaKat)) stan.ostatniaKat = d.ostatniaKat;
+    if(Array.isArray(d.staty)) d.staty.forEach(w=>{ if(Array.isArray(w) && stan.gracze.includes(w[0]) && w[1] && typeof w[1]==="object")
+      stan.staty.set(w[0], Object.fromEntries([..."opwtumz"].map(k=>[k,liczba(w[1][k],0)]))); });
   }catch(e){ /* uszkodzony zapis: zaczynamy od zera */ }
 }
 
@@ -2897,13 +3011,35 @@ function karta(id){
   return tekst && kat && poz ? {id, tekst, kat, poz} : null;
 }
 function idKart(kat, poz){ return ((PYTANIA[kat]||{})[poz]||[]).map((_,i)=>`${kat}.${poz}.${i}`); }
-function pula(){ return stan.kategorie.flatMap(k=>stan.poziomy.flatMap(p=>idKart(k,p))); }
+const zaMaloOsob = k => (KATEGORIE.find(x=>x.id===k).od||0) > stan.gracze.length; // wybór zostaje w zapisie, czeka na więcej osób
+function pula(){ return stan.kategorie.filter(k=>!zaMaloOsob(k)).flatMap(k=>stan.poziomy.flatMap(p=>idKart(k,p))); }
 let talia = [], ostatniaKarta = null;
-function ulozTalie(){
-  talia = tasuj(pula().filter(id=>!stan.uzyte.has(id)));
+function ulozTalie(){ // na początku częściej lżejsze poziomy, z czasem częściej mocniejsze (tylko z wybranych)
+  const wolne = pula().filter(id=>!stan.uzyte.has(id));
+  const kupki = stan.poziomy.map(p=>tasuj(wolne.filter(id=>+id.split(".")[1]===p))), ile = kupki.length;
+  const ulozone = [];
+  for(let i=0; i<wolne.length; i++){
+    const t = Math.min(1,(stan.zagrane+i)/ROZGRZEWKA); // zależy od zagranych kart, więc odświeżenie nie zaczyna od nowa
+    const wagi = kupki.map((k,r)=>k.length ? Math.pow(5,(2*t-1)*(ile>1 ? 2*r/(ile-1)-1 : 0)) : 0);
+    let x = Math.random()*wagi.reduce((a,b)=>a+b,0), r = 0;
+    while(r<ile-1 && x>=wagi[r]) x -= wagi[r++];
+    if(!kupki[r].length) r = kupki.findIndex(k=>k.length);
+    ulozone.push(kupki[r].pop());
+  }
+  talia = ulozone.reverse(); // karty schodzą z końca tablicy
   const n = talia.length; // po przetasowaniu nie zaczynaj od karty, która właśnie zeszła
-  if(n>1 && talia[n-1]===ostatniaKarta) [talia[0],talia[n-1]]=[talia[n-1],talia[0]];
+  if(n>1 && talia[n-1]===ostatniaKarta) [talia[n-2],talia[n-1]]=[talia[n-1],talia[n-2]];
 }
+function wezKarte(pasuje=()=>true){ // pasująca karta najbliżej wierzchu, w miarę możliwości z innej kategorii niż poprzednia
+  let i = -1;
+  for(let j=talia.length-1;j>=0;j--){
+    if(!pasuje(talia[j])) continue;
+    if(i<0) i=j;
+    if(talia[j].split(".")[0]!==stan.ostatniaKat){ i=j; break; }
+  }
+  return i<0 ? null : talia.splice(i,1)[0];
+}
+const zWyborem = id => { const q=karta(id); return !!q && /^Wolisz\s[^]*\sczy\s/.test(q.tekst); }; // tylko takie nadają się na specjalne
 function tasujOdNowa(){ pula().forEach(id=>stan.uzyte.delete(id)); ulozTalie(); zapisz(); licz(); }
 function licz(zakryta=true){ // zakryta: czy wierzchnia karta talii leży jeszcze zakryta
   const n=talia.length, c=pula().length, l=$("licznik");
@@ -2986,7 +3122,7 @@ function ekran(id){
   const stary=document.querySelector(".ekran.on"), z=stary?KOLEJNOSC.indexOf(stary.id):-1, na=KOLEJNOSC.indexOf(id);
   document.querySelectorAll(".ekran").forEach(e=>{ e.classList.remove("dalej","wstecz"); e.classList.toggle("on", e.id===id); });
   if(z>=0 && z!==na && id!=="s-gra" && id!=="s-start") $(id).classList.add(na>z?"dalej":"wstecz");
-  if(id!=="s-gra"){ document.body.classList.remove("kara"); poswiata(null); }
+  if(id!=="s-gra"){ document.body.classList.remove("kara"); poswiata(null); zamknijFinal(); }
   scrollTo(0,0);
 }
 function poswiata(barwa){ const p=$("poswiata"); if(barwa) p.style.setProperty("--pos",barwa); p.classList.toggle("on",!!barwa); }
@@ -3065,16 +3201,19 @@ $("b-dorosli").onclick=()=>{ // próg dla młodszych dzieci, nie prawdziwe zabez
 };
 
 /* Gracze */
+// najdłuższe słowo imienia w "literach" (wielkie są szersze): po tej liczbie CSS zmniejsza długie imię
+const dlugoscImienia = g => Math.max(...g.split(" ").map(x=>[...x].reduce((a,z)=>a+(z===z.toLowerCase()?1:1.3),0)));
 function rysujGraczy(nowy){
   const l=$("lista"); l.innerHTML="";
   stan.gracze.forEach(g=>{
     const li=document.createElement("li"), s=document.createElement("span"), b=document.createElement("button");
-    s.className="imie"; s.textContent=g; b.textContent="Usuń"; b.setAttribute("aria-label","Usuń: "+g);
+    s.className="imie"; s.textContent=g; s.style.setProperty("--n",dlugoscImienia(g)); b.textContent="Usuń"; b.setAttribute("aria-label","Usuń: "+g);
     if(g===nowy) li.className="nowy";
     b.onclick=()=>{ const i=stan.gracze.indexOf(g); if(i<0) return;
-      stan.gracze.splice(i,1); stan.zycia.delete(g); stan.znaki.delete(g); if(stan.kara===g) stan.kara=null; $("blad").textContent=""; zapisz();
+      stan.gracze.splice(i,1); stan.zycia.delete(g); stan.znaki.delete(g); stan.staty.delete(g); if(stan.kara===g) stan.kara=null; $("blad").textContent=""; zapisz();
       li.classList.add("znika"); stanListy(); window.setTimeout(()=>rysujGraczy(),wolno?0:230); };
-    li.append(zeton(g),s); if(stan.zycia.has(g)) li.append(serca(g)); li.append(b); l.append(li);
+    const w=document.createElement("span"); w.className="wpis"; w.append(s); if(stan.zycia.has(g)) w.append(serca(g));
+    li.append(zeton(g),w,b); l.append(li);
   });
   stanListy();
 }
@@ -3116,26 +3255,31 @@ function rysujUstawienia(){
   const p=$("o-poz"), k=$("o-kat"); p.innerHTML=k.innerHTML="";
   const pip=`<svg><use href="#g-${T.pip}"/></svg>`; // liczba znaków = poziom, jak na prawdziwych kartach
   POZIOMY.forEach(x=>p.append(opcja("poziomy",x.id,`<span class="kartka" aria-hidden="true"><span class="p"><span>${pip.repeat(x.id)}</span></span><span class="t rewers"></span></span>${x.nazwa}`,stan.poziomy.includes(x.id),`--k:var(--l${x.id})`)));
-  KATEGORIE.forEach(x=>k.append(opcja("kategorie",x.id,`<svg aria-hidden="true"><use href="#g-${x.id}"/></svg><span><strong>${x.nazwa.replace(" i "," i\u00a0")}</strong><small data-kat="${x.id}"></small>${x.uwaga?`<em>, ${x.uwaga}</em>`:""}</span>`,stan.kategorie.includes(x.id))));
+  KATEGORIE.forEach(x=>{ const brak=zaMaloOsob(x.id);
+    const l=opcja("kategorie",x.id,`<svg aria-hidden="true"><use href="#g-${x.id}"/></svg><span><strong>${x.nazwa.replace(" i "," i\u00a0")}</strong><small data-kat="${x.id}"></small>${x.uwaga && !brak?`<em>, ${x.uwaga}</em>`:""}</span>`,stan.kategorie.includes(x.id) && !brak);
+    l.firstChild.disabled=brak; k.append(l); });
   opisPuli();
 }
 function opisPuli(){
   document.querySelectorAll("[data-kat]").forEach(el=>{
     const w=stan.poziomy.flatMap(p=>idKart(el.dataset.kat,p)), z=w.filter(id=>!stan.uzyte.has(id)).length;
-    el.textContent = w.length ? (z===w.length ? `Kart: ${z}` : `Kart: ${z} z ${w.length}`) : "";
+    el.textContent = zaMaloOsob(el.dataset.kat) ? `Od ${KATEGORIE.find(x=>x.id===el.dataset.kat).od} osób`
+      : w.length ? (z===w.length ? `Kart: ${z}` : `Kart: ${z} z ${w.length}`) : "";
   });
   const c=pula(), z=c.filter(id=>!stan.uzyte.has(id)).length;
   $("b-graj").disabled=!c.length; $("b-graj").classList.toggle("zacheta",!!c.length);
   $("pula").textContent = !stan.poziomy.length ? "Odkryj przynajmniej jeden poziom."
     : !stan.kategorie.length ? "Zaznacz przynajmniej jedną kategorię."
+    : stan.kategorie.every(zaMaloOsob) ? "„Ta ekipa” jest od 4 osób. Zaznacz inną kategorię."
     : `Kart w talii: ${z} z ${c.length}.`;
 }
 $("b-wroc-gr").onclick=()=>{ rysujGraczy(); ekran("s-gracze"); };
 $("b-graj").onclick=()=>zacznij();
 
 /* ===== GRA ===== */
-let faza="start"; // start, kolo, kreci, trafione, talia, obrot, pytanie, zsuw, wyzwanie, powrot
+let faza="start"; // start, kolo, kreci, trafione, zapowiedz, talia, obrot, pytanie, zsuw, wyzwanie, powrot
 let zegar=null, wylosowany=null, kat=0;
+let spec=null, odkryjPo=0; // karta specjalna w tej turze: {rodzaj, druga}
 function za(ms,fn){ clearTimeout(zegar); zegar=setTimeout(fn, wolno?Math.min(ms,500):ms); }
 
 function zacznij(){
@@ -3145,10 +3289,17 @@ function zacznij(){
   const z=$("zaslona"); z.classList.remove("on"); void z.offsetWidth; z.classList.add("on"); Dzwiek.tasuj();
   za(560,wejdz); window.setTimeout(()=>z.classList.remove("on"),1700);
 }
-function widok(id){ ["w-kolo","w-talia","w-wyz"].forEach(v=>$(v).classList.toggle("on",v===id)); }
+function widok(id){ ["w-kolo","w-talia","w-wyz","w-spec"].forEach(v=>$(v).classList.toggle("on",v===id)); }
 
 /* Życia: „Pas” zabiera jedno, utrata ostatniego oznacza wyzwanie. */
 const zyciaOs = g => stan.zycia.get(g) ?? ZYCIA;
+function zmienZycia(g, o){ // od 0 do kompletu; przy zerze zostaje wyzwanie
+  const n=Math.max(0,Math.min(ZYCIA,zyciaOs(g)+o));
+  n===ZYCIA ? stan.zycia.delete(g) : stan.zycia.set(g,n);
+  if(n<=0) stan.kara=g;
+  return n;
+}
+function dopisz(g, co){ const s=stan.staty.get(g)||{}; s[co]=(s[co]||0)+1; stan.staty.set(g,s); } // o: odpowiedź, p: pas, w: wyzwanie, t/u: przepowiednia trafiona/nie, m: mniejszość, z: zgodny pojedynek
 function serca(osoba, efekt){ // efekt: "peka" po pasie, "wraca" po wyzwaniu
   const n=zyciaOs(osoba), s=document.createElement("span");
   s.className="zycia"; s.setAttribute("role","img"); s.setAttribute("aria-label",`Życia: ${n} z ${ZYCIA}`);
@@ -3163,6 +3314,16 @@ function serca(osoba, efekt){ // efekt: "peka" po pasie, "wraca" po wyzwaniu
 function podpis(id, tekst, osoba, efekt){ // napis nad kartą z żetonem i sercami danej osoby
   const p=$(id); p.textContent=tekst; if(!osoba) return;
   const s=serca(osoba,efekt); s.prepend(zeton(osoba,true)); p.append(s);
+}
+function podpisPary(id, tekst, osoby, efekty){ // po pojedynku: serca obu osób
+  const p=$(id), w=document.createElement("span"); p.textContent=tekst; w.className="para";
+  osoby.forEach((g,i)=>{ const s=serca(g,efekty[i]); s.prepend(zeton(g,true)); w.append(s); });
+  p.append(w);
+}
+function naglowekSpec(id, tytul){ // nad kartą specjalną; w pojedynku dwie osoby
+  if(!spec.druga) return podpis(id, tytul+wylosowany, wylosowany);
+  const p=$(id), s=document.createElement("span"); p.textContent=`${tytul}${wylosowany} i ${spec.druga}`;
+  s.className="zycia"; s.append(zeton(wylosowany,true), zeton(spec.druga,true)); p.append(s);
 }
 function losujWyzwanie(){
   const w=WYZWANIA[tryb], teraz=$("tresc-wyz").dataset.nr;
@@ -3188,7 +3349,7 @@ function naWyzwanie(){
 $("b-inne").onclick=()=>{ $("tresc-wyz").style.setProperty("--od","0ms"); losujWyzwanie(); Dzwiek.karta(); };
 $("b-wykonane").onclick=()=>{
   if(!stan.kara || faza!=="wyzwanie") return;
-  const g=stan.kara; stan.zycia.delete(g); stan.kara=null; zapisz(); faza="powrot";
+  const g=stan.kara; stan.zycia.delete(g); stan.kara=null; dopisz(g,"w"); zapisz(); faza="powrot";
   $("b-inne").disabled=$("b-wykonane").disabled=true; document.body.classList.remove("kara");
   podpis("kto-wyz",`${g} odzyskuje życia`,g,"wraca"); Dzwiek.brawo(); konfetti();
   za(1500,naKolo);
@@ -3199,9 +3360,10 @@ function konfetti(){
 }
 
 /* Rundy: nikt nie wypada ponownie, dopóki wszyscy nie pociągną karty. */
-function nowaRunda(){
+function nowaRunda(){ // true, gdy właśnie skończyła się runda
   stan.runda=stan.runda.filter(g=>stan.gracze.includes(g));
-  if(stan.runda.length>=stan.gracze.length) stan.runda=[];
+  if(stan.runda.length<stan.gracze.length) return false;
+  stan.runda=[]; stan.rundy++; return true;
 }
 function czekaja(){
   const t=stan.gracze.filter(g=>!stan.runda.includes(g));
@@ -3211,11 +3373,12 @@ function czekaja(){
 function naKolo(){
   clearTimeout(zegar); poswiata(null); document.body.classList.remove("kara");
   if(!talia.length){ widok(null); return koniecTalii(); }
-  faza="kolo"; wylosowany=null; nowaRunda(); if(!T.strzala) rysujKolo(-1); $("kolo").classList.remove("wygrana","kreci");
+  faza="kolo"; wylosowany=null; const koniecRundy=nowaRunda(); if(!T.strzala) rysujKolo(-1); $("kolo").classList.remove("wygrana","kreci");
   $("kto-kolo").innerHTML=`Kto ciągnie kartę?<small>W tej rundzie ciągnęło: ${stan.runda.length} z ${stan.gracze.length}</small>`;
   $("b-krec").textContent = T.strzala ? "Puść strzałę" : "Zakręć kołem"; $("b-krec").disabled=false; $("b-krec").classList.add("zacheta");
   if(T.strzala) rysujStrzale(); // po napisie, bo od niego zależy miejsce na krąg
   widok("w-kolo");
+  if(koniecRundy && stan.zagrane>=stan.final) pytajOFinal();
 }
 function koniecTalii(){
   okno("Talia się skończyła","Wszystkie karty z wybranych kategorii i poziomów już były. Możecie je przetasować albo zmienić pytania.",[
@@ -3386,15 +3549,21 @@ addEventListener("resize",()=>{ clearTimeout(zegarRozmiaru); zegarRozmiaru=setTi
 
 function naTalie(){
   clearTimeout(zegar);
-  faza="talia"; zakryj(); poswiata(null);
+  zakryj(); poswiata(null); przyciskiKarty(false);
+  spec = stan.zagrane>=stan.specjalna ? nowaSpecjalna() : null;
+  $("w-talia").classList.toggle("spec",!!spec);
+  if(spec) return naZapowiedz();
+  faza="talia";
   podpis("kto-talia",`${wylosowany} ciągnie kartę`,wylosowany);
-  przyciskiKarty(false); widok("w-talia");
+  widok("w-talia");
   const t=$("talia"); odNowa(t,"wjazd"); Dzwiek.tasuj(); window.setTimeout(()=>t.classList.remove("wjazd"),wolno?0:950);
   $("ruch").classList.add("czeka");
 }
-function przyciskiKarty(tak){
-  $("podp").hidden=tak; $("b-pas").hidden=!tak; $("b-nast").hidden=!tak;
-  $("b-pas").classList.toggle("wyskakuje",tak); $("b-nast").classList.toggle("wyskakuje",tak);
+function przyciskiKarty(tak){ // zwykła karta: Pas i Dalej; specjalna: dwa wyniki i Pas
+  const s=tak && !!spec;
+  $("podp").hidden=tak;
+  [["b-pas",tak&&!s],["b-nast",tak&&!s],["b-w0",s],["b-w1",s],["b-spas",s]].forEach(([id,ma])=>{ $(id).hidden=!ma; $(id).classList.toggle("wyskakuje",ma && id!=="b-spas"); });
+  $("b-pas").parentNode.classList.toggle("spec",s);
 }
 function ruch(v){ const s=$("ruch").style; for(const k in v) v[k]===null ? s.removeProperty("--"+k) : s.setProperty("--"+k,v[k]); }
 const zeruj = {x:null,y:null,r:null,tx:null,ty:null,go:null,sp:null,sd:null};
@@ -3416,9 +3585,11 @@ function ustawTekst(el, tekst){
 }
 function odkryj(){
   faza="obrot";
-  const q=karta(talia.pop());
-  ostatniaKarta=q.id; stan.uzyte.add(q.id);
-  stan.ostatni=wylosowany; stan.runda.push(wylosowany); zapisz();
+  const q=karta(wezKarte(spec ? zWyborem : undefined));
+  ostatniaKarta=q.id; stan.uzyte.add(q.id); stan.ostatniaKat=q.kat.id;
+  stan.ostatni=wylosowany; stan.runda.push(wylosowany);
+  if(spec){ stan.rodzaj=spec.rodzaj; stan.specjalna=stan.zagrane+3+los(3); } // następna za 3 do 5 kart
+  stan.zagrane++; zapisz();
   const k=$("karta"), r=$("ruch");
   k.style.setProperty("--k",`var(--l${q.poz.id})`);
   ustawTekst($("tresc"),q.tekst);
@@ -3428,8 +3599,12 @@ function odkryj(){
   k.setAttribute("aria-label",`${q.kat.nazwa}, ${q.poz.nazwa}. ${q.tekst}`);
   r.classList.remove("czeka"); ruch(zeruj); odNowa(r,"unies"); k.classList.add("odkryta"); Dzwiek.karta();
   licz(false);
-  podpis("kto-talia",`${wylosowany} odpowiada`,wylosowany);
+  podpisPytania();
   $("pas-info").textContent = zyciaOs(wylosowany)>1 ? "tracisz życie" : "ostatnie życie";
+  if(spec){
+    SPECJALNE[spec.rodzaj].wyniki.forEach((n,i)=>$("b-w"+i).textContent=n);
+    $("spas-info").textContent = spec.druga ? `traci ${wylosowany}` : $("pas-info").textContent;
+  }
   // im wyższy poziom, tym mocniejsze wejście
   const p=q.poz.id, barwa=`var(--l${p})`; poswiata(barwa);
   window.setTimeout(()=>{ if(faza!=="obrot") return; const [x,y,b]=srodek(k), c=[kolor(`--l${p}j`),kolor("--zl1"),"#fff"];
@@ -3437,23 +3612,73 @@ function odkryj(){
     if(p===3){ Dzwiek.lup(); drgania(30); if(!wolno) odNowa($("scena"),"wstrzas"); } },430);
   za(850,()=>{ faza="pytanie"; r.classList.remove("unies"); przyciskiKarty(true); });
 }
-function zsun(pas){
-  if(faza!=="pytanie") return;
+function podpisPytania(){
+  spec ? naglowekSpec("kto-talia",`${SPECJALNE[spec.rodzaj].nazwa}: `) : podpis("kto-talia",`${wylosowany} odpowiada`,wylosowany);
+}
+function odrzuc(lewo, czekaj, stempel){ // odkryta karta odlatuje: w lewo, gdy ktoś coś traci
   faza="zsuw";
   const k=$("karta"), r=$("ruch"); r.classList.remove("trzyma","unies"); r.classList.add("odlot");
-  ruch({x:pas?"-135vw":"135vw",y:pas?"7vh":"-6vh",r:pas?"-26deg":"26deg",tx:null,ty:null,go:null,sp:pas?1:null,sd:pas?null:1});
+  ruch({x:lewo?"-135vw":"135vw",y:lewo?"7vh":"-6vh",r:lewo?"-26deg":"26deg",tx:null,ty:null,go:null,sp:stempel&&lewo?1:null,sd:stempel&&!lewo?1:null});
   Dzwiek.odlot(); poswiata(null); przyciskiKarty(false); $("podp").hidden=true;
-  if(pas){
-    const n=zyciaOs(wylosowany)-1; stan.zycia.set(wylosowany,n);
-    if(n<=0) stan.kara=wylosowany;
-    zapisz(); podpis("kto-talia", n>0 ? "Pas. Tracisz jedno życie" : "Pas. To było ostatnie życie", wylosowany,"peka"); Dzwiek.zycie(); drgania(60);
-  } else $("kto-talia").textContent="";
   const dalej = stan.kara ? naWyzwanie : naKolo;
   za(520,()=>{
-    if(talia.length){ zakryj(); za(pas?1000:480,dalej); }       // widać następną zakrytą kartę
-    else { k.classList.add("pusta"); za(pas?1000:350,dalej); }  // talia pusta: komunikat i tasowanie
+    if(talia.length) zakryj();       // widać następną zakrytą kartę
+    else k.classList.add("pusta");   // talia pusta: komunikat i tasowanie
+    za(czekaj,dalej);
   });
 }
+function zsun(pas){ // karta specjalna kończy się tylko przyciskiem wyniku albo pasem
+  if(faza!=="pytanie" || spec && !pas) return;
+  if(pas){
+    const n=zmienZycia(wylosowany,-1); dopisz(wylosowany,"p"); zapisz();
+    const co = spec && spec.druga ? (n>0 ? `Pas. ${wylosowany} traci życie` : `Pas. Ostatnie życie: ${wylosowany}`) : n>0 ? "Pas. Tracisz jedno życie" : "Pas. To było ostatnie życie";
+    podpis("kto-talia", co, wylosowany,"peka"); Dzwiek.zycie(); drgania(60);
+  } else { dopisz(wylosowany,"o"); zapisz(); $("kto-talia").textContent=""; }
+  odrzuc(pas, pas?1000:talia.length?480:350, true);
+}
+
+/* ===== KARTY SPECJALNE: zapowiedź zasady, pytanie z talii, wynik ===== */
+function nowaSpecjalna(){ // bez pasującego pytania karta specjalna czeka na następną turę
+  if(!talia.some(zWyborem)) return null;
+  const r=Object.keys(SPECJALNE).filter(k=>k!==stan.rodzaj && stan.gracze.length>=SPECJALNE[k].od); // nie dwa razy to samo
+  const rodzaj=r[los(r.length)], inni=stan.gracze.filter(g=>g!==wylosowany);
+  return {rodzaj, druga: rodzaj==="pojedynek" ? inni[los(inni.length)] : null};
+}
+function rysujZapowiedz(){
+  const r=SPECJALNE[spec.rodzaj];
+  naglowekSpec("kto-spec","");
+  $("nazwa-spec").textContent=r.nazwa;
+  $("u-spec").setAttribute("href","#g-"+r.znak[tryb==="dzieci"?1:0]);
+  ustawTekst($("tresc-spec"), r.zasada.replaceAll("{kto}",()=>wylosowany));
+}
+function naZapowiedz(){
+  faza="zapowiedz"; widok("w-spec"); rysujZapowiedz();
+  odkryjPo=performance.now()+450; // podwójne stuknięcie „Do talii” nie przeskakuje zasady
+  odNowa($("talia-spec"),"wejscie"); Dzwiek.karta(); drgania([20,40,20]);
+}
+$("b-spec").onclick=()=>{ if(faza!=="zapowiedz" || performance.now()<odkryjPo) return; widok("w-talia"); odkryj(); };
+function wynik(prawy){
+  if(faza!=="pytanie" || !spec) return;
+  const g=wylosowany; let lewo=false, zmiana=false;
+  if(spec.rodzaj==="pojedynek"){
+    const para=[g,spec.druga], efekty=["",""];
+    para.forEach((o,i)=>{ dopisz(o,"o"); if(!prawy) return; dopisz(o,"z"); if(zyciaOs(o)<ZYCIA){ zmienZycia(o,1); efekty[i]="wraca"; zmiana=true; } });
+    podpisPary("kto-talia", !prawy ? "Różnie. Nic się nie dzieje" : zmiana ? "To samo! Życie wraca" : "To samo! Życia w komplecie", para, efekty);
+  } else if(spec.rodzaj==="przepowiednia"){
+    dopisz(g,"o"); dopisz(g, prawy?"u":"t");
+    zmiana = prawy && zyciaOs(g)<ZYCIA; if(zmiana) zmienZycia(g,1);
+    podpis("kto-talia", !prawy ? "Przepowiednia trafiona" : zmiana ? "Pudło! Życie wraca" : "Pudło! Życia w komplecie", g, zmiana?"wraca":"");
+  } else {
+    dopisz(g,"o"); lewo=zmiana=prawy;
+    if(prawy){ dopisz(g,"m"); const n=zmienZycia(g,-1); podpis("kto-talia", n>0 ? "W mniejszości. Tracisz życie" : "To było ostatnie życie", g,"peka"); Dzwiek.zycie(); drgania(60); }
+    else podpis("kto-talia","Z większością. Życia bez zmian",g);
+  }
+  if(zmiana && !lewo) Dzwiek.traf();
+  zapisz(); odrzuc(lewo, zmiana?1300:800, false);
+}
+$("b-w0").onclick=()=>wynik(false);
+$("b-w1").onclick=()=>wynik(true);
+$("b-spas").onclick=()=>zsun(true);
 
 /* Karta reaguje na palec: przechyla się i łapie światło, a odkrytą można rzucić w lewo (pas) albo w prawo (dalej). */
 { const r=$("ruch"); let od=null, dx=0, ciagnie=false;
@@ -3465,10 +3690,10 @@ function zsun(pas){
     if(!od){ if(e.pointerType==="mouse"&&!wolno){ r.classList.remove("czeka"); przechyl(e); } return; }
     dx=e.clientX-od[0]; if(!ciagnie && Math.abs(dx)>9){ ciagnie=true; try{ r.setPointerCapture(e.pointerId); }catch(x){} }
     if(!wolno) przechyl(e);
-    if(ciagnie && faza==="pytanie") ruch({x:dx+"px",y:Math.abs(dx)*.05+"px",r:dx/17+"deg",sp:Math.max(0,Math.min(1,(-dx-24)/70)),sd:Math.max(0,Math.min(1,(dx-24)/70))});
+    if(ciagnie && faza==="pytanie" && !spec) ruch({x:dx+"px",y:Math.abs(dx)*.05+"px",r:dx/17+"deg",sp:Math.max(0,Math.min(1,(-dx-24)/70)),sd:Math.max(0,Math.min(1,(dx-24)/70))});
   };
   const pusc=e=>{ if(!od) return; od=null; r.classList.remove("trzyma");
-    if(ciagnie && faza==="pytanie" && Math.abs(dx)>96 && e.type==="pointerup"){ zsun(dx<0); return; }
+    if(ciagnie && faza==="pytanie" && !spec && Math.abs(dx)>96 && e.type==="pointerup"){ zsun(dx<0); return; }
     ruch(zeruj); };
   r.onpointerup=r.onpointercancel=pusc;
   r.onpointerleave=e=>{ if(e.pointerType==="mouse"&&!od&&faza!=="zsuw") ruch({tx:null,ty:null,go:null}); };
@@ -3480,12 +3705,66 @@ $("b-pas").onclick=()=>zsun(true);
 const pokazDzwiek=()=>$("n-dzwiek").setAttribute("aria-pressed",Dzwiek.wlaczony);
 $("n-dzwiek").onclick=()=>{ Dzwiek.przelacz(); pokazDzwiek(); };
 $("n-ust").onclick=()=>{ clearTimeout(zegar); faza="start"; rysujUstawienia(); ekran("s-ustaw"); };
-function odZera(){ stan.uzyte.clear(); stan.ostatni=null; stan.runda=[]; stan.zycia.clear(); stan.kara=null; ostatniaKarta=null; clearTimeout(zegar); faza="start"; }
-$("n-nowa").onclick=()=>okno("Zacząć nową grę?","Wszystkie użyte karty wrócą do talii, a gracze odzyskają życia.",[
-  ["Nowa gra, ten sam skład",()=>{ odZera(); zapisz(); rysujUstawienia(); ekran("s-ustaw"); }],
-  ["Nowa gra, nowi gracze",()=>{ odZera(); stan.gracze=[]; stan.znaki.clear(); stan.trwa=false; zapisz(); rysujGraczy(); ekran("s-gracze"); }],
-  ["Gramy dalej",null,true]
-]);
+function odZera(){
+  const p=pustyStan();
+  ["uzyte","ostatni","runda","zycia","kara","zagrane","specjalna","rodzaj","ostatniaKat","rundy","final","staty"].forEach(k=>stan[k]=p[k]);
+  ostatniaKarta=null; clearTimeout(zegar); faza="start";
+}
+function nowaGra(zGry){ // zGry: z paska w trakcie gry; z podsumowania nie proponuje go drugi raz
+  okno("Zacząć nową grę?","Wszystkie użyte karty wrócą do talii, a gracze odzyskają życia.",[
+    ["Nowa gra, ten sam skład",()=>{ odZera(); zapisz(); rysujUstawienia(); ekran("s-ustaw"); }],
+    ["Nowa gra, nowi gracze",()=>{ odZera(); stan.gracze=[]; stan.znaki.clear(); stan.trwa=false; zapisz(); rysujGraczy(); ekran("s-gracze"); }],
+    ...(zGry && stan.zagrane ? [["Podsumowanie",pokazFinal,true]] : []),
+    [zGry?"Gramy dalej":"Wróć",null,true]
+  ]);
+}
+$("n-nowa").onclick=()=>nowaGra(!$("scena").classList.contains("final"));
+
+/* ===== FINAŁ: co jakiś czas podsumowanie i tytuł dla każdej osoby ===== */
+const odm = (n,jeden,kilka,wiele) => `${n}\u00a0${n===1 ? jeden : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? kilka : wiele}`;
+function tytuly(){ // tylko z tego, co naprawdę się wydarzyło; "Najwięcej" dostaje wyłącznie ktoś z najwyższym wynikiem
+  const dane=stan.gracze.map(g=>({o:0,p:0,w:0,t:0,u:0,m:0,z:0,...stan.staty.get(g)})), wynik=[];
+  const przyznaj=(nazwa,miara,powod)=>{ const max=Math.max(0,...dane.map(miara)); if(!max) return;
+    const i=dane.findIndex((d,i)=>!wynik[i] && miara(d)===max); if(i>=0) wynik[i]=[nazwa,powod(dane[i])]; };
+  const razy=n=>odm(n,"raz","razy","razy"), pasy=n=>odm(n,"pas","pasy","pasów"), odp=n=>odm(n,"odpowiedź","odpowiedzi","odpowiedzi");
+  przyznaj("Najwięcej odwagi", d=>d.p?0:d.o, ()=>"ani jednego pasa");
+  przyznaj("Najwięcej wyzwań", d=>d.w, d=>odm(d.w,"wykonane","wykonane","wykonanych"));
+  przyznaj("Jak otwarta książka", d=>d.t, d=>`ekipa zgadła ${razy(d.t)}`);
+  przyznaj("Pod prąd", d=>d.m, d=>`${razy(d.m)} w\u00a0mniejszości`);
+  przyznaj(tryb==="dzieci" ? "Najwięcej sekretów" : "Najwięcej tajemnic", d=>d.p, d=>pasy(d.p));
+  przyznaj("Wielka zagadka", d=>d.u, d=>`ekipa spudłowała ${razy(d.u)}`);
+  przyznaj("Ta sama fala", d=>d.z, d=>odm(d.z,"zgodny pojedynek","zgodne pojedynki","zgodnych pojedynków"));
+  przyznaj("Najwięcej do powiedzenia", d=>d.o, d=>odp(d.o));
+  return dane.map((d,i)=>wynik[i] || (!d.o && !d.p ? ["Cicha woda","jeszcze bez odpowiedzi"] : !d.p ? ["Bez wahania","ani jednego pasa"]
+    : !d.o ? ["Usta na kłódkę",pasy(d.p)] : ["Złoty środek",`${odp(d.o)}, ${pasy(d.p)}`]));
+}
+function pokazFinal(){ // zasłania grę; to, co pod spodem, czeka bez zmian
+  const wyzwan=stan.gracze.reduce((a,g)=>a+((stan.staty.get(g)||{}).w||0),0), l=$("tytuly");
+  $("final-t").textContent = tryb==="dzieci" ? "Koniec gry" : "Koniec wieczoru";
+  $("final-ile").textContent = [odm(stan.zagrane,"karta","karty","kart"), stan.rundy ? odm(stan.rundy,"runda","rundy","rund") : "", odm(wyzwan,"wyzwanie","wyzwania","wyzwań")].filter(Boolean).join(", ");
+  l.innerHTML="";
+  tytuly().forEach(([nazwa,powod],i)=>{
+    const g=stan.gracze[i], li=document.createElement("li"), d=document.createElement("div"), s=document.createElement("strong"), p=document.createElement("p"), b=document.createElement("b");
+    s.textContent=g; s.style.setProperty("--n",dlugoscImienia(g)); b.textContent=nazwa; p.append(b,", "+powod); d.append(s,p); li.append(zeton(g),d); l.append(li);
+  });
+  l.scrollTop=0;
+  $("scena").classList.add("final"); $("w-final").classList.add("on"); document.body.classList.add("final");
+  odlozFinal(); // kto widział podsumowanie, nie dostaje od razu pytania o nie
+}
+function odlozFinal(){ // próg minął: następny za kolejne 30 kart
+  if(stan.zagrane<stan.final) return;
+  stan.final=(Math.floor(stan.zagrane/CO_ILE_FINAL)+1)*CO_ILE_FINAL; zapisz();
+}
+function zamknijFinal(){ $("scena").classList.remove("final"); $("w-final").classList.remove("on"); document.body.classList.remove("final"); }
+function pytajOFinal(){
+  if($("dlg").open || $("scena").classList.contains("final")) return; // inne okno ma pierwszeństwo, zapytamy po następnej rundzie
+  okno(`Za wami ${odm(stan.zagrane,"karta","karty","kart")}`,"Koniec rundy. Chcecie zobaczyć, jak komu poszło?",[
+    ["Podsumowanie",pokazFinal],
+    ["Gramy dalej",odlozFinal,true]
+  ]);
+}
+$("b-fin-dalej").onclick=zamknijFinal;
+$("b-fin-nowa").onclick=()=>nowaGra(false);
 
 /* ===== ORNAMENTY: giloszowe rozety rysowane kodem ===== */
 function rozeta(cx,cy,R,a,n,m){
@@ -3546,7 +3825,8 @@ function rozsypIkony(){
 function omijaj(){
   const e=document.querySelector(".ekran.on"); if(!e || !T.strzala) return;
   const napis=x=>{ const r=document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect(); }; // sam tekst, nie cały wiersz
-  const teksty=[...e.querySelectorAll("h1,h2,.lead,legend,.lista .imie,.lista button,.lista .zeton,.pasek button,.licznik,.widok.on .kto,.widok.on .podp:not([hidden])")].map(napis).concat([...e.querySelectorAll(".poziomy .pole,#o-kat .pole,.widok.on .celownik,.scenka .diabel,.scenka .osiem")].map(x=>x.getBoundingClientRect())).filter(b=>b.width);
+  const zaslonieta=$("scena").classList.contains("final"), widac=x=>{ const w=x.closest(".widok"); return !w || w.classList.contains("on") && (!zaslonieta || w.id==="w-final"); };
+  const teksty=[...e.querySelectorAll("h1,h2,.lead,legend,.lista .imie,.lista button,.lista .zeton,.pasek button,.licznik,.widok.on .kto,.widok.on .podp:not([hidden]),#w-final.on #final-ile,#w-final.on .tytuly li")].filter(widac).map(napis).concat([...e.querySelectorAll(".poziomy .pole,#o-kat .pole,.widok.on .celownik,.scenka .diabel,.scenka .osiem")].map(x=>x.getBoundingClientRect())).filter(b=>b.width);
   const pary=[...$("ikony").children].map(x=>[x,x.getBoundingClientRect()]);
   pary.forEach(([x,b])=>{ const m=b.width*.2; x.classList.toggle("chowa",teksty.some(t=>b.left+m<t.right && b.right-m>t.left && b.top+m<t.bottom && b.bottom-m>t.top)); });
 }
@@ -3590,16 +3870,19 @@ function odswiezEkran(){
   if(e==="s-start") return rozdajWachlarz();
   if(e==="s-gracze") return rysujGraczy();
   if(e==="s-ustaw") return rysujUstawienia();
+  if($("scena").classList.contains("final")) pokazFinal();
   if(faza==="kolo") return naKolo();
   if(faza==="kreci" || faza==="trafione") return naTalie(); // wylosowana osoba zostaje ta sama
+  if(faza==="zapowiedz") return rysujZapowiedz();
   if(faza==="talia") podpis("kto-talia",`${wylosowany} ciągnie kartę`,wylosowany);
-  if(faza==="pytanie") podpis("kto-talia",`${wylosowany} odpowiada`,wylosowany);
+  if(faza==="pytanie") podpisPytania();
 }
 function dopasuj(){ // inny krój ma inne wymiary: przelicz to, co mierzy tekst
   if(!$("s-gra").classList.contains("on")) return;
   if(faza==="kolo") T.strzala ? rysujStrzale() : rysujKolo(-1);
   const popraw=(el,t)=>{ el.style.setProperty("--od","0ms"); ustawTekst(el,t); };
   if(faza==="pytanie"){ popraw($("tresc"),karta(ostatniaKarta).tekst); $("tresc").style.removeProperty("--od"); }
+  if(faza==="zapowiedz") rysujZapowiedz();
   if(faza==="wyzwanie" && $("tresc-wyz").textContent) popraw($("tresc-wyz"),WYZWANIA[tryb][$("tresc-wyz").dataset.nr]);
 }
 document.querySelectorAll(".wyglad button").forEach(b=>b.onclick=()=>zmienStyl(b.dataset.styl));
